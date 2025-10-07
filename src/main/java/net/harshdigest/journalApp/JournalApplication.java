@@ -1,0 +1,28 @@
+package net.harshdigest.journalApp;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.data.mongodb.MongoDatabaseFactory;
+import org.springframework.data.mongodb.MongoTransactionManager;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
+
+@SpringBootApplication
+// @Configuration : (@bean - function par lagate hein)
+// @EnableAutoConfiguration : configuration automatic kar deta hai
+// @ComponentScan
+@EnableTransactionManagement
+public class JournalApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(JournalApplication.class, args);
+	}
+
+	@Bean
+	public PlatformTransactionManager connect(MongoDatabaseFactory dbFactory){
+		return new MongoTransactionManager(dbFactory);
+	}
+}
+
+// @Autowired : dependency injection (kisi aur class ka use karna)
